@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa do Eneagrama</title>
+<meta name="description" content="Descubra seu tipo do eneagrama com um teste de 81 afirmações e receba um relatório completo sobre sua personalidade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbfa,#0c1417);--ink:light-dark(#14161a,#e8eef0);--mut:light-dark(#5b646b,#93a3aa);--pet:light-dark(#0f4c5c,#3fa3b8);--pet2:light-dark(#e3eef1,#13262c);--acc:#ff6b4a;--line:light-dark(#d9dfe2,#24343a);--card:light-dark(#fff,#111d21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3.4vw,32px)}h3{font-size:18px}
+p{margin:.6em 0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.dark{background:var(--pet);color:#fff}
+.dark p{color:#d6e9ee}.dark .meta{color:#b8d6de}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.fig{position:relative;aspect-ratio:1;max-width:440px;width:100%;margin:0 auto}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px max(5vw,16px);background:var(--pet);color:#fff;font-family:Sora,sans-serif;font-weight:700}
+.top a{color:#fff;font:500 15px Inter,sans-serif}
+button,.btn{font:inherit;cursor:pointer;border-radius:12px;min-height:44px;border:1px solid transparent;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{background:var(--acc);color:#14161a;font-weight:600;padding:12px 24px}
+.ghost{background:transparent;color:inherit;border-color:currentColor;padding:10px 18px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+.meta{font-size:14px;color:var(--mut)}
+input[type=text]{font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:min(100%,340px);min-height:44px}
+.dark input[type=text]{border-color:rgba(255,255,255,.4)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{margin-bottom:8px}.card ul{margin:0;padding-left:18px}.card li{margin:5px 0}.card p{margin:0}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:22px}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.steps b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--pet);color:#fff;font-family:Sora,sans-serif;margin-bottom:10px}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
+.plan{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--card)}
+.plan.pro{border:2px solid var(--acc)}
+.plan .price{font-family:Sora,sans-serif;font-size:40px;font-weight:700;white-space:nowrap}
+.plan ul{padding-left:18px}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:600}
+.bar{height:8px;background:var(--pet2);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pet);transition:width .3s}
+.q{font-family:Sora,sans-serif;font-size:clamp(22px,3.2vw,30px);line-height:1.2;min-height:3.6em;margin:18px 0 22px;text-wrap:balance}
+.opts{display:grid;gap:8px}
+.opt{gap:14px;justify-content:flex-start;text-align:left;background:var(--card);color:var(--ink);border-color:var(--line);padding:10px 14px;font-size:16px}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--pet2);color:var(--pet);font-size:14px}
+.opt:hover{border-color:var(--pet)}.opt.on{border-color:var(--pet);background:var(--pet2)}.opt.on b{background:var(--pet);color:#fff}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.big{font-family:Sora,sans-serif;font-size:clamp(64px,12vw,120px);line-height:.9;color:var(--acc);font-weight:700}
+.pill{display:inline-block;border-radius:20px;padding:4px 12px;font-size:14px;font-weight:600;margin:2px 6px 2px 0;background:var(--pet2);color:var(--pet)}
+.dark .pill{background:rgba(255,255,255,.14);color:#fff}
+.rank{display:grid;gap:10px;margin-top:20px}
+.rk{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 48px;gap:12px;align-items:center}
+.rk span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rk .bar{height:14px}.rk.top .bar i{background:var(--acc)}
+.lock{position:relative;border:2px solid var(--acc);border-radius:18px;padding:24px;background:var(--card);margin-top:40px}
+.lock ul{columns:2 240px;padding-left:18px}
+.blur{filter:blur(5px);user-select:none;pointer-events:none;color:var(--mut);margin-top:16px}
+.sec{margin-top:44px}.sec>h2{margin-bottom:6px}
+.cert{border:2px solid var(--pet);border-radius:20px;padding:clamp(24px,5vw,56px);text-align:center;background:var(--card);margin-top:44px}
+.cert .nm{font-family:Sora,sans-serif;font-size:clamp(26px,4vw,40px);margin:10px 0}
+.toast{font-size:14px;color:var(--mut)}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}.fig{max-width:300px}#quiz .fig{display:none}.rk{grid-template-columns:minmax(0,1fr) 44px}.rk .bar{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.top,.noprint,footer,#landing,#quiz{display:none!important}body{background:#fff;color:#000}.dark{background:#fff;color:#000}.dark p,.dark .meta{color:#333}.card,.cert{break-inside:avoid}.sec{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<header class="top noprint"><span id="brand">Mapa do Eneagrama</span><a href="#inicio" id="homeLink">Início</a></header>
+
+<!-- PÁGINA DE VENDAS -->
+<main id="landing">
+  <section class="band dark">
+    <div class="wrap split">
+      <div>
+        <h1>Descubra o que realmente move você</h1>
+        <p style="font-size:18px">O eneagrama descreve nove tipos de personalidade a partir da motivação por trás do que você faz. Responda 81 afirmações e descubra seu tipo, sua asa e seu tritipo em cerca de 12 minutos.</p>
+        <label for="nome" class="meta" style="display:block;margin-top:18px">Seu nome (aparece no relatório)</label>
+        <div class="row" style="margin-top:8px">
+          <input type="text" id="nome" autocomplete="given-name" placeholder="Como você quer ser chamado">
+          <button class="btn" id="start">Fazer o teste grátis</button>
+        </div>
+        <div class="row" style="margin-top:12px"><button class="ghost" id="resume" hidden>Continuar de onde parei</button></div>
+        <p class="meta" id="saved"></p>
+      </div>
+      <div class="fig"><svg id="figIntro" aria-label="Símbolo do eneagrama" role="img"></svg></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Como funciona</h2>
+      <div class="steps">
+        <div><b>1</b><h3>Responda o teste</h3><p>81 afirmações sobre como você pensa, sente e age, numa escala de 1 a 5.</p></div>
+        <div><b>2</b><h3>Veja seu tipo de graça</h3><p>Tipo principal, asa e a pontuação dos nove tipos na hora.</p></div>
+        <div><b>3</b><h3>Libere o relatório completo</h3><p>Uma leitura aprofundada da sua personalidade, com plano de desenvolvimento e certificado.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="background:var(--pet2)">
+    <div class="wrap">
+      <h2>O que você recebe</h2>
+      <div class="compare">
+        <div class="plan">
+          <h3>Resultado grátis</h3>
+          <div class="price">R$ 0</div>
+          <ul><li>Seu tipo principal</li><li>Sua asa</li><li>Pontuação dos nove tipos</li><li>Resumo do seu tipo</li></ul>
+        </div>
+        <div class="plan pro">
+          <h3>Relatório completo</h3>
+          <div class="price" id="precoLanding"></div>
+          <ul>
+            <li>Motivação, medo e desejo básico</li>
+            <li>Como você pensa e sente</li>
+            <li>Relacionamentos e comunicação</li>
+            <li>Trabalho, carreira e liderança</li>
+            <li>Caminhos de crescimento e de estresse</li>
+            <li>Asa, tritipo e centros de inteligência</li>
+            <li>Plano de desenvolvimento com 5 práticas</li>
+            <li>Certificado com seu nome</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap" style="max-width:760px">
+      <h2>Perguntas frequentes</h2>
+      <details><summary>O que é o eneagrama?</summary><p>Um modelo de personalidade com nove tipos. Cada tipo é definido por uma motivação central, um medo básico e um jeito próprio de reagir ao estresse e de crescer.</p></details>
+      <details><summary>Quanto tempo leva?</summary><p>Cerca de 12 minutos. Suas respostas ficam salvas no navegador, então você pode parar e continuar depois.</p></details>
+      <details><summary>Preciso pagar para ver meu tipo?</summary><p>Não. O tipo, a asa e a pontuação são gratuitos. O pagamento é só para o relatório completo.</p></details>
+      <details><summary>Como recebo o relatório?</summary><p>Logo após a confirmação do pagamento você volta para esta página e o relatório é liberado na hora, com opção de salvar em PDF. Faça a compra no mesmo aparelho em que respondeu o teste.</p></details>
+      <details><summary>Quais as formas de pagamento?</summary><p>Pix, cartão de crédito e boleto, pela Kiwify.</p></details>
+    </div>
+  </section>
+</main>
+
+<!-- TESTE -->
+<section id="quiz" class="band" hidden>
+  <div class="wrap split">
+    <div>
+      <div class="meta" id="count"></div>
+      <div class="bar" style="margin-top:8px"><i id="prog" style="width:0"></i></div>
+      <div class="q" id="qtext" aria-live="polite"></div>
+      <div class="opts" id="opts"></div>
+      <div class="nav">
+        <button class="ghost" id="back">Voltar</button>
+        <button class="ghost" id="restartQ">Recomeçar</button>
+      </div>
+      <button class="btn" id="undo" style="margin-top:12px;width:100%" hidden>Desfazer recomeço e voltar às respostas anteriores</button>
+      <p class="meta">Responda pensando em como você é na maior parte da vida. Atalho: teclas 1 a 5.</p>
+    </div>
+    <div class="fig"><svg id="figQuiz" aria-hidden="true"></svg></div>
+  </div>
+</section>
+
+<!-- RESULTADO -->
+<div id="result" hidden>
+  <section class="band dark">
+    <div class="wrap split">
+      <div id="resTop"></div>
+      <div class="fig"><svg id="figRes" role="img" aria-label="Seu eneagrama"></svg></div>
+    </div>
+  </section>
+  <section class="band"><div class="wrap" id="resBody"></div></section>
+</div>
+
+<footer class="noprint"><div class="wrap"><span id="brandFoot"></span> · Teste de autoconhecimento baseado no eneagrama.</div></footer>
+
+<script>
+{
+const CFG={
+  marca:"Mapa do Eneagrama",
+  preco:"R$ 37",
+  checkout:"" // cole aqui o link de checkout da Kiwify, ex.: https://pay.kiwify.com.br/XXXXXX
+};
+const T={
+1:{n:"Perfeccionista",c:"Instinto",s:"Íntegro, responsável e orientado a fazer o certo. Tem um senso apurado de padrão e melhoria.",mot:"Ser bom, correto e íntegro; melhorar as coisas.",fear:"Ser mau, errado, corrupto ou defeituoso.",des:"Equilíbrio e integridade.",vice:"Raiva (contida como irritação e ressentimento)",str:["Ética e coerência","Organização e qualidade de entrega","Senso de responsabilidade"],ch:["Autocrítica excessiva","Rigidez e dificuldade em delegar","Irritação com o 'jeito errado' dos outros"],tip:"Aceitar que 'bom o suficiente' muitas vezes é o certo. Dar espaço ao prazer e à espontaneidade."},
+2:{n:"Prestativo",c:"Emocional",s:"Caloroso, generoso e atento às pessoas. Encontra valor em ser necessário e amado.",mot:"Ser amado e valorizado; expressar afeto.",fear:"Ser indesejado ou não merecer amor.",des:"Sentir-se amado.",vice:"Orgulho (de não precisar de ninguém)",str:["Empatia e acolhimento","Construção de relacionamentos","Generosidade prática"],ch:["Dificuldade em dizer não","Esquecer as próprias necessidades","Ajudar esperando reconhecimento"],tip:"Perguntar 'do que eu preciso?' antes de oferecer ajuda. Receber sem retribuir na hora."},
+3:{n:"Realizador",c:"Emocional",s:"Ambicioso, adaptável e focado em resultados. Sabe se apresentar e fazer acontecer.",mot:"Ser bem-sucedido, admirado e valioso.",fear:"Não ter valor fora das conquistas.",des:"Sentir-se valioso.",vice:"Vaidade (identificação com a imagem)",str:["Execução e foco em metas","Energia e capacidade de motivar","Adaptabilidade"],ch:["Confundir quem é com o que faz","Pular sentimentos para entregar","Workaholismo"],tip:"Separar valor pessoal de desempenho. Ter momentos sem meta nem plateia."},
+4:{n:"Individualista",c:"Emocional",s:"Sensível, criativo e autêntico. Busca identidade e significado profundo.",mot:"Ser único e autêntico; encontrar significado.",fear:"Não ter identidade ou significado.",des:"Ser ele mesmo, por inteiro.",vice:"Inveja (sensação de que falta algo)",str:["Profundidade emocional","Criatividade e senso estético","Autenticidade"],ch:["Melancolia e comparação","Sentir-se incompreendido","Oscilação de humor"],tip:"Valorizar o que já existe em vez do que falta. Agir mesmo sem a emoção certa."},
+5:{n:"Investigador",c:"Mental",s:"Observador, analítico e independente. Entende o mundo antes de entrar nele.",mot:"Ser capaz e competente; compreender.",fear:"Ser inútil, incapaz ou invadido.",des:"Domínio e entendimento.",vice:"Avareza (retenção de tempo, energia e si mesmo)",str:["Pensamento profundo e objetivo","Calma em crises","Expertise"],ch:["Isolamento","Excesso de preparação antes de agir","Distância emocional"],tip:"Agir antes de se sentir 100% pronto. Compartilhar o que pensa e sente."},
+6:{n:"Leal",c:"Mental",s:"Comprometido, prudente e confiável. Antecipa riscos e protege o grupo.",mot:"Ter segurança, apoio e orientação.",fear:"Ficar sem apoio ou orientação.",des:"Segurança.",vice:"Medo (ansiedade e dúvida)",str:["Lealdade e comprometimento","Gestão de riscos","Trabalho em equipe"],ch:["Ansiedade e preocupação","Dúvida sobre as próprias decisões","Desconfiança"],tip:"Confiar no próprio julgamento. Notar quando o cenário ruim é só hipótese."},
+7:{n:"Entusiasta",c:"Mental",s:"Otimista, versátil e cheio de ideias. Busca experiências e possibilidades.",mot:"Ser feliz, livre e satisfeito.",fear:"Ficar preso na dor ou na privação.",des:"Satisfação e liberdade.",vice:"Gula (sempre querer mais experiências)",str:["Criatividade e visão de possibilidades","Energia contagiante","Resiliência otimista"],ch:["Dispersão e falta de conclusão","Fuga de emoções difíceis","Impulsividade"],tip:"Ficar com uma coisa até o fim. Permitir-se sentir o desconforto sem fugir."},
+8:{n:"Desafiador",c:"Instinto",s:"Forte, decidido e protetor. Assume o controle e enfrenta o que for preciso.",mot:"Ser forte, independente e no controle.",fear:"Ser controlado, ferido ou vulnerável.",des:"Proteger a si e aos seus.",vice:"Luxúria (intensidade e excesso)",str:["Liderança e decisão","Coragem e franqueza","Proteção dos mais fracos"],ch:["Dominância e impaciência","Dificuldade em mostrar vulnerabilidade","Confronto excessivo"],tip:"Mostrar vulnerabilidade a quem confia. Baixar a intensidade para ouvir."},
+9:{n:"Pacificador",c:"Instinto",s:"Calmo, receptivo e conciliador. Cria harmonia e enxerga todos os lados.",mot:"Ter paz interior e exterior.",fear:"Perda, separação e conflito.",des:"Harmonia e estabilidade.",vice:"Preguiça (esquecimento de si mesmo)",str:["Mediação e diplomacia","Aceitação e estabilidade","Escuta genuína"],ch:["Procrastinação","Dificuldade em se posicionar","Anestesiar-se diante de tensões"],tip:"Dizer o que quer, mesmo que gere atrito. Priorizar o importante, não o confortável."}};
+const ARR={1:[4,7],2:[8,4],3:[9,6],4:[2,1],5:[7,8],6:[3,9],7:[1,5],8:[5,2],9:[6,3]};
+const S={
+1:["Percebo rapidamente o que está errado ou poderia ser melhor.","Tenho um padrão interno alto e me cobro muito para cumpri-lo.","Fico irritado quando as pessoas não fazem as coisas do jeito certo.","Sinto que preciso ser correto e responsável o tempo todo.","Tenho dificuldade em relaxar enquanto há algo por fazer.","Costumo segurar a raiva em vez de demonstrá-la abertamente.","Regras e princípios claros são muito importantes para mim.","Uma voz crítica interna comenta quase tudo o que faço.","Detalhes mal feitos me incomodam mais do que à maioria das pessoas."],
+2:["Percebo com facilidade o que os outros precisam.","Gosto de ser indispensável para as pessoas próximas.","Tenho dificuldade em dizer não a quem me pede ajuda.","Fico magoado quando minha ajuda não é reconhecida.","É mais fácil cuidar dos outros do que pedir ajuda.","Eu me adapto para agradar as pessoas de quem gosto.","Relacionamentos próximos são o centro da minha vida.","Às vezes deixo minhas próprias necessidades de lado.","Gosto de ser visto como alguém generoso e caloroso."],
+3:["Sou muito orientado a metas e resultados.","A imagem que transmito aos outros importa muito para mim.","Me adapto com facilidade para causar boa impressão.","Fracassar é uma das coisas que mais me incomodam.","Tenho dificuldade em parar; estou sempre produzindo.","Gosto de ser reconhecido pelo meu desempenho.","Às vezes deixo sentimentos de lado para entregar resultado.","Sou competitivo, mesmo quando não demonstro.","Eficiência me importa mais do que o processo."],
+4:["Sinto que sou diferente da maioria das pessoas.","Vivo minhas emoções de forma intensa e profunda.","Muitas vezes sinto que falta algo em mim ou na minha vida.","Ser autêntico é um valor central para mim.","Tenho tendência à melancolia e gosto de explorar meus sentimentos.","Me comparo com os outros e às vezes invejo o que eles têm.","Tenho uma sensibilidade estética forte.","Sinto que as pessoas raramente me entendem de verdade.","Prefiro o que é significativo ao que é comum, mesmo que doa."],
+5:["Preciso de tempo sozinho para recarregar.","Gosto de entender profundamente como as coisas funcionam.","Prefiro observar antes de participar.","Protejo muito meu tempo, minha energia e minha privacidade.","Sinto que preciso me preparar bastante antes de agir.","Lido com emoções mais analisando do que expressando.","Situações sociais longas me esgotam.","Acumulo muito conhecimento sobre os temas que me interessam.","Fico desconfortável quando esperam demais de mim."],
+6:["Costumo antecipar o que pode dar errado.","Segurança e estabilidade são muito importantes para mim.","Questiono autoridades, mas também busco apoio nelas.","Demoro a confiar nas pessoas.","Sou muito leal às pessoas e grupos aos quais pertenço.","Duvido das minhas próprias decisões com frequência.","Penso em vários cenários antes de decidir.","Fico ansioso diante de incertezas.","Testo as pessoas antes de confiar plenamente nelas."],
+7:["Adoro novas experiências, ideias e possibilidades.","Fico entediado rapidamente com a rotina.","Evito pensar em coisas tristes ou dolorosas.","Tenho muitos planos ao mesmo tempo.","Gosto de manter minhas opções sempre abertas.","Sou otimista e costumo ver o lado bom das coisas.","Tenho dificuldade em levar projetos até o fim.","Detesto me sentir limitado ou preso.","Minha mente pula de uma ideia para outra."],
+8:["Assumo o controle das situações naturalmente.","Sou direto, mesmo que isso incomode.","Não gosto de demonstrar vulnerabilidade.","Protejo com força quem está sob meu cuidado.","Enfrento conflitos de frente.","Respeito pessoas fortes que dizem o que pensam.","Detesto ser controlado ou manipulado.","Tenho muita energia e intensidade.","Quando quero algo, vou atrás com tudo."],
+9:["Evito conflitos sempre que possível.","Consigo ver o ponto de vista de todos os lados.","Tenho dificuldade em saber o que eu realmente quero.","Prefiro manter a paz a impor minha opinião.","Costumo adiar decisões e tarefas importantes.","Me acomodo facilmente em rotinas confortáveis.","As pessoas me acham calmo e tranquilo.","Às vezes me 'desligo' para não lidar com tensões.","Cedo às vontades dos outros com facilidade."]};
+const WING={
+1:"Essa asa traz mais disciplina, senso de dever e atenção à forma certa de fazer as coisas.",
+2:"Essa asa traz mais calor humano, vontade de ajudar e atenção às pessoas.",
+3:"Essa asa traz mais ambição, foco em resultado e preocupação com a imagem.",
+4:"Essa asa traz mais profundidade emocional, sensibilidade e busca por autenticidade.",
+5:"Essa asa traz mais reserva, análise e necessidade de entender antes de agir.",
+6:"Essa asa traz mais prudência, lealdade e atenção aos riscos.",
+7:"Essa asa traz mais leveza, curiosidade e energia para novas experiências.",
+8:"Essa asa traz mais firmeza, assertividade e disposição para o confronto.",
+9:"Essa asa traz mais calma, paciência e busca por harmonia."};
+const R={
+1:{I:"Você enxerga o mundo pela diferença entre o que é e o que deveria ser. Há uma régua interna sempre ligada, que mede você e os outros, e raramente fica satisfeita. Por trás da exigência existe um desejo sincero de fazer o bem e de deixar as coisas melhores do que encontrou.",
+R:"É um parceiro leal, confiável e comprometido, que cumpre o que promete. O risco é transformar a relação em um projeto de melhoria: corrigir demais, cobrar demais e ter dificuldade de simplesmente relaxar junto.",
+W:"Rende muito onde qualidade, processo e ética importam. Entrega acima do padrão e é referência de seriedade. Pode travar no detalhe e se sobrecarregar por não confiar no trabalho dos outros.",
+L:"Lidera pelo exemplo e por padrões claros, e o time sabe o que esperar. Para crescer como líder, precisa elogiar tanto quanto corrige e aceitar caminhos diferentes para o mesmo resultado.",
+C:["Seja claro, organizado e cumpra o combinado","Critique o trabalho, não a pessoa, e com fatos","Reconheça o esforço e o cuidado com os detalhes"],
+K:"Auditoria, controle de qualidade, direito, engenharia, gestão de processos, saúde, educação.",
+P:["Defina antes de começar o que é 'pronto' e pare quando chegar lá.","No fim do dia, anote três coisas que deram certo.","Reserve um tempo de lazer sem nenhum objetivo de produtividade.","Quando sentir irritação, diga o que sente em vez de engolir.","Delegue uma tarefa por semana sem refazer o resultado."]},
+2:{I:"Você está sintonizado nas pessoas: percebe humores, necessidades e o que fazer para ajudar antes de qualquer pedido. Sua autoestima se apoia em ser querido e importante para os outros, e às vezes isso esconde o que você mesmo precisa.",
+R:"Generoso, presente e afetuoso, faz o outro se sentir cuidado. O risco é dar esperando receber, sentir-se pouco valorizado e não dizer claramente o que precisa.",
+W:"Brilha em funções com contato humano, atendimento e construção de rede. É quem une o time. Pode assumir demandas demais e ter dificuldade com decisões impopulares.",
+L:"Lidera pelo vínculo, desenvolve pessoas e cria times leais. Para crescer como líder, precisa dar feedback difícil e manter limites mesmo quando desagradam.",
+C:["Mostre apreço de forma pessoal e sincera","Pergunte como ele está e escute a resposta","Seja gentil ao discordar; o tom importa"],
+K:"Recursos humanos, vendas consultivas, saúde, educação, atendimento, terapia, relacionamento com clientes.",
+P:["Antes de oferecer ajuda, pergunte a si mesmo: eu quero ou me sinto obrigado?","Peça ajuda a alguém pelo menos uma vez por semana.","Diga não a um pedido sem se justificar demais.","Liste suas necessidades e coloque uma delas na agenda.","Quando perceber que espera retribuição, fale isso abertamente."]},
+3:{I:"Você pensa em metas, caminhos e resultados. Lê rapidamente o que é valorizado em cada ambiente e se ajusta para vencer. A armadilha é perder de vista o que você sente e quem você é quando não está produzindo.",
+R:"Parceiro motivador, que puxa o outro para cima e constrói uma vida de conquistas. O risco é priorizar a agenda, mostrar só a versão de sucesso e evitar a vulnerabilidade.",
+W:"Alta performance, foco e velocidade. Excelente em vendas, gestão e empreendedorismo. Cuidado com atalhos, excesso de trabalho e com medir tudo por números.",
+L:"Líder energizador, orientado a metas e que dá o exemplo de entrega. Para crescer como líder, precisa valorizar o processo e as pessoas, não só o placar.",
+C:["Seja objetivo e vá direto ao ponto","Reconheça resultados de forma concreta","Critique em particular, nunca em público"],
+K:"Vendas, empreendedorismo, marketing, gestão, consultoria, comunicação, mercado financeiro.",
+P:["Separe uma hora por semana sem meta e sem celular.","Pergunte-se 'o que eu sinto?' antes de 'o que eu faço?'.","Conte um fracasso a alguém de confiança.","Defina sucesso pelos seus valores, não só pelos resultados.","Ao menos duas vezes por semana, encerre o dia sem olhar números."]},
+4:{I:"Você vive de dentro para fora: emoções, significado e identidade estão no centro. Sente com intensidade e carrega uma sensação recorrente de que algo essencial falta, em você ou na vida.",
+R:"Profundo, presente e capaz de intimidade real. O risco é idealizar o que está longe, desvalorizar o que está perto e oscilar entre se aproximar e se afastar.",
+W:"Contribui com originalidade, estética e sensibilidade humana. Rende quando o trabalho tem sentido e sofre com rotina burocrática e ambientes impessoais.",
+L:"Lidera com autenticidade e uma visão que inspira. Para crescer como líder, precisa manter a consistência nos dias sem inspiração e não levar críticas para o lado pessoal.",
+C:["Leve a sério o que ele sente, sem tentar consertar","Valorize a contribuição única, não só o resultado","Seja autêntico; ele percebe superficialidade"],
+K:"Design, artes, arquitetura, psicologia, comunicação, moda, escrita, branding.",
+P:["Crie uma rotina mínima que não dependa do seu humor.","Anote diariamente três coisas boas que você já tem.","Quando se pegar comparando, volte a atenção para o seu caminho.","Transforme uma emoção em uma ação concreta.","Termine um projeto antes de começar o próximo."]},
+5:{I:"Você observa, analisa e compreende antes de agir. Sua mente é um refúgio, e sua energia parece limitada, então você a protege com cuidado, às vezes se afastando demais do mundo.",
+R:"Leal, respeitoso e sem exigências exageradas. O risco é se recolher, compartilhar pouco do que sente e deixar o outro sem acesso ao seu mundo interno.",
+W:"Especialista profundo, ótimo em análise, estratégia e problemas complexos. Prefere autonomia e sofre com reuniões longas e interrupções constantes.",
+L:"Lidera pela competência e pela clareza de pensamento. Para crescer como líder, precisa estar mais presente, comunicar decisões e envolver o time antes de ter tudo pronto.",
+C:["Avise com antecedência e dê tempo para pensar","Seja objetivo e use lógica","Respeite o espaço e a privacidade dele"],
+K:"Tecnologia, pesquisa, engenharia, análise de dados, estratégia, ciência, finanças.",
+P:["Aja quando estiver 70% pronto, não 100%.","Compartilhe uma ideia ainda em andamento por semana.","Pratique uma atividade física regular.","Em uma conversa importante, diga em voz alta o que sente.","Prefira encontros sociais curtos e frequentes a evitá-los."]},
+6:{I:"Você está sempre lendo riscos e perguntando 'e se?'. Busca segurança e referências confiáveis, mas questiona tudo, inclusive a si mesmo. Essa vigilância também é o que faz de você alguém tão preparado.",
+R:"Comprometido, protetor e muito leal. O risco é desconfiar sem motivo, precisar de muita confirmação e projetar os próprios medos no outro.",
+W:"Excelente em prever problemas, planejar contingências e manter equipes unidas. Pode hesitar em decisões e ficar preso ao pior cenário.",
+L:"Líder confiável, que protege o time e antecipa riscos. Para crescer como líder, precisa decidir com informação incompleta e confiar mais nas pessoas.",
+C:["Seja consistente entre o que fala e o que faz","Explique o porquê das decisões","Acolha as dúvidas dele em vez de descartá-las"],
+K:"Gestão de riscos, jurídico, compliance, segurança, operações, saúde, setor público.",
+P:["Escreva o pior cenário e, ao lado, o mais provável.","Tome uma decisão pequena por dia sem pedir opinião.","Liste evidências reais antes de desconfiar de alguém.","Use o corpo para baixar a ansiedade: respiração ou caminhada.","Quando algo der certo, comemore em vez de procurar o próximo risco."]},
+7:{I:"Sua mente corre para o futuro e para as possibilidades. Você planeja, conecta ideias e busca experiências, e evita ficar parado naquilo que dói ou limita.",
+R:"Divertido, leve e cheio de energia, traz aventura para a relação. O risco é fugir de conversas difíceis e de compromissos que pareçam tirar sua liberdade.",
+W:"Inovador, rápido e ótimo em gerar ideias e abrir caminhos. Rende em ambientes dinâmicos e sofre com rotina e com a fase final dos projetos.",
+L:"Lidera com visão e entusiasmo contagiante. Para crescer como líder, precisa dar foco ao time, concluir o que começa e encarar problemas sem minimizá-los.",
+C:["Seja leve e direto, sem burocracia","Apresente ideias como possibilidades","Combine prazos claros e acompanhe"],
+K:"Empreendedorismo, marketing, inovação, eventos, turismo, comunicação, vendas.",
+P:["Escolha um projeto prioritário e termine-o antes do próximo.","Fique dez minutos com uma emoção difícil sem se distrair.","Agradeça pelo presente, não só pelo próximo plano.","Revise seus compromissos antes de dizer sim.","Cultive uma prática diária de silêncio ou meditação."]},
+8:{I:"Você enxerga o mundo em termos de força e controle. Vai direto ao ponto, age rápido e protege quem é seu, e guarda a vulnerabilidade atrás da intensidade.",
+R:"Protetor, generoso e intenso, defende quem ama com tudo. O risco é dominar, ser duro demais e não deixar o outro ver seu lado sensível.",
+W:"Resolve, decide e assume grandes responsabilidades. Ótimo em crises e em abrir caminho. Pode atropelar processos e pessoas no próprio ritmo.",
+L:"Líder natural, firme e protetor do time. Para crescer como líder, precisa ouvir antes de decidir, dosar a intensidade e dar espaço para outros liderarem.",
+C:["Seja direto e honesto, sem rodeios","Sustente sua posição com firmeza e respeito","Nunca tente manipular ou esconder informações"],
+K:"Empreendedorismo, direção executiva, direito, política, operações, negociação.",
+P:["Antes de reagir, conte até dez e faça uma pergunta.","Mostre uma vulnerabilidade a alguém de confiança.","Peça a opinião do time antes de decidir.","Observe o efeito da sua intensidade nas pessoas.","Reserve tempo para descanso de verdade."]},
+9:{I:"Você busca paz e conexão, e por isso tende a se fundir à agenda dos outros. Vê todos os lados com facilidade e às vezes perde de vista o seu próprio.",
+R:"Acolhedor, paciente e fácil de conviver. O risco é concordar para evitar atrito, acumular insatisfações e se desligar em vez de conversar.",
+W:"Mediador nato, estável e confiável, integra pessoas e ideias. Pode adiar o essencial e ter dificuldade para priorizar e se posicionar.",
+L:"Lidera pelo consenso e pela inclusão, criando um clima de confiança. Para crescer como líder, precisa decidir com firmeza e assumir posições claras.",
+C:["Pergunte a opinião dele e espere a resposta","Evite pressão agressiva; ele trava","Ajude a definir prioridades e prazos"],
+K:"Mediação, recursos humanos, saúde, educação, aconselhamento, administração.",
+P:["Comece o dia pela tarefa mais importante.","Dê sua opinião primeiro em uma reunião por semana.","Perceba quando está se distraindo para evitar algo.","Escreva o que você quer para os próximos três meses.","Encare um pequeno conflito em vez de evitá-lo."]}};
+
+const LAB=["Discordo totalmente","Discordo","Neutro","Concordo","Concordo totalmente"];
+const ord=[3,7,1,5,9,2,6,8,4];const Q=[];
+for(let r=0;r<9;r++)for(let k=0;k<9;k++){const t=ord[(k+r*4)%9];Q.push({t,x:S[t][r]})}
+const KEY="eneagrama-v1";let A=new Array(Q.length).fill(0),i=0,nome="",paid=false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({A,i,nome,paid}))}catch(e){}};
+["brand","brandFoot"].forEach(id=>$(id).textContent=CFG.marca);document.title=CFG.marca;
+$("precoLanding").textContent=CFG.preco;
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.A&&s.A.length===Q.length){A=s.A;i=s.i||0;nome=s.nome||"";paid=!!s.paid}}catch(e){}
+$("nome").value=nome;
+
+const scores=()=>{const s={},c={};for(let t=1;t<=9;t++){s[t]=0;c[t]=0}Q.forEach((q,k)=>{if(A[k]){s[q.t]+=A[k]-1;c[q.t]++}});const p={};for(let t=1;t<=9;t++)p[t]=c[t]?Math.round(s[t]/(c[t]*4)*100):0;return p};
+const ang=t=>(-90+(t%9)*40)*Math.PI/180;
+const pos=(t,R=150)=>[200+R*Math.cos(ang(t)),200+R*Math.sin(ang(t))];
+function fig(svg,p,top,dark){
+  const ink=dark?"rgba(255,255,255,.55)":"var(--line)",txt=dark?"#fff":"var(--ink)";
+  const ln=seq=>seq.map(t=>pos(t).join(",")).join(" ");
+  let h=`<circle cx="200" cy="200" r="150" fill="none" stroke="${ink}" stroke-width="2"/><polygon points="${ln([9,3,6])}" fill="none" stroke="${ink}" stroke-width="1.5"/><polygon points="${ln([1,4,2,8,5,7])}" fill="none" stroke="${ink}" stroke-width="1.5"/>`;
+  if(top){const[a,b]=ARR[top];[[a,"#ff6b4a"],[b,dark?"#9fe0ee":"var(--pet)"]].forEach(([t,c])=>{const[x1,y1]=pos(top),[x2,y2]=pos(t);h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="3" stroke-dasharray="6 5"/>`})}
+  for(let t=1;t<=9;t++){const[x,y]=pos(t),v=p?p[t]:50,r=10+v/100*16,on=t===top,fill=on?"#ff6b4a":(dark?"#fff":"var(--pet)");
+    h+=`<circle cx="${x}" cy="${y}" r="${r.toFixed(1)}" fill="${fill}" opacity="${on?1:(p?.35+v/160:.9)}"/>`;
+    const[lx,ly]=pos(t,150+r+16);h+=`<text x="${lx.toFixed(1)}" y="${(ly+6).toFixed(1)}" text-anchor="middle" font-family="Sora,sans-serif" font-weight="700" font-size="18" fill="${txt}">${t}</text>`}
+  svg.setAttribute("viewBox","-20 -20 440 440");svg.innerHTML=h}
+fig($("figIntro"),null,0,true);
+
+function show(id){["landing","quiz","result"].forEach(s=>$(s).hidden=s!==id);window.scrollTo(0,0)}
+function landing(){show("landing");const n=A.filter(Boolean).length;$("resume").hidden=!n;$("saved").textContent=n===Q.length?"Você já concluiu o teste.":n?`Progresso salvo: ${n} de ${Q.length}.`:"";$("resume").textContent=n===Q.length?"Ver meu resultado":"Continuar de onde parei"}
+function render(){
+  const q=Q[i];$("count").textContent=`Pergunta ${i+1} de ${Q.length}`;
+  $("prog").style.width=(A.filter(Boolean).length/Q.length*100)+"%";
+  $("qtext").textContent=q.x;
+  $("opts").innerHTML=LAB.map((l,k)=>`<button class="opt${A[i]===k+1?" on":""}" data-v="${k+1}"><b>${k+1}</b>${l}</button>`).join("");
+  $("back").disabled=i===0;$("back").style.opacity=i===0?.4:1;
+  fig($("figQuiz"),scores(),0,false)}
+function answer(v){A[i]=v;save();render();setTimeout(()=>{const nx=A.findIndex((a,k)=>!a&&k>i),any=A.indexOf(0);if(nx>=0){i=nx;save();render()}else if(any>=0){i=any;save();render()}else{location.hash="resultado";results()}},180)}
+$("opts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(b)answer(+b.dataset.v)});
+document.addEventListener("keydown",e=>{if($("quiz").hidden||e.target.tagName==="INPUT")return;if(e.key>="1"&&e.key<="5")answer(+e.key);if(e.key==="ArrowLeft"&&i>0){i--;render()}});
+$("back").onclick=()=>{if(i>0){i--;save();render()}};
+const restart=()=>{if(A.some(Boolean)){try{localStorage.setItem(KEY+"-bak",JSON.stringify({A,i}))}catch(e){}$("undo").hidden=false}A=new Array(Q.length).fill(0);i=0;paid=false;save();show("quiz");render()};
+$("undo").onclick=()=>{try{const b=JSON.parse(localStorage.getItem(KEY+"-bak")||"null");if(b&&b.A){A=b.A;i=b.i||0;save();localStorage.removeItem(KEY+"-bak")}}catch(e){}$("undo").hidden=true;if(A.every(Boolean))results();else{show("quiz");render()}};
+try{if(localStorage.getItem(KEY+"-bak"))$("undo").hidden=false}catch(e){}
+$("restartQ").onclick=()=>{const b=$("restartQ");if(b.dataset.c){delete b.dataset.c;b.textContent="Recomeçar";restart()}else{b.dataset.c=1;b.textContent="Confirmar: apagar respostas"}};
+const setName=()=>{nome=$("nome").value.trim().slice(0,60);save()};
+$("nome").addEventListener("change",setName);
+$("start").onclick=()=>{setName();if(A.some(Boolean)&&!A.every(Boolean)){show("quiz");render()}else restart()};
+$("resume").onclick=()=>{setName();if(A.every(Boolean)){location.hash="resultado";results()}else{show("quiz");render()}};
+
+function calc(){
+  const p=scores(),rank=Object.keys(p).map(Number).sort((a,b)=>p[b]-p[a]),top=rank[0];
+  const wA=top===1?9:top-1,wB=top===9?1:top+1,wing=p[wA]>=p[wB]?wA:wB;
+  const centers={Instinto:[8,9,1],Emocional:[2,3,4],Mental:[5,6,7]};
+  const cs=Object.entries(centers).map(([k,ts])=>[k,Math.round(ts.reduce((s,t)=>s+p[t],0)/3),ts.slice().sort((a,b)=>p[b]-p[a])[0]]).sort((a,b)=>b[1]-a[1]);
+  const tri=cs.map(c=>c[2]).sort((a,b)=>p[b]-p[a]);
+  return{p,rank,top,wing,cs,tri}}
+const li=a=>a.map(x=>`<li>${x}</li>`).join("");
+const card=(h,b)=>`<div class="card"><h3>${h}</h3>${b.startsWith("<ul")?b:`<p>${b}</p>`}</div>`;
+
+function results(){
+  if(!A.every(Boolean)){landing();return}
+  const{p,rank,top,wing,cs,tri}=calc(),d=T[top],r=R[top],[stress,growth]=ARR[top],gap=p[top]-p[rank[1]];
+  const quem=nome?`${esc(nome)}, seu`:"Seu";
+  $("resTop").innerHTML=`<p style="margin:0 0 6px">${quem} tipo principal</p><div class="big">${top}</div><h1 style="margin-top:10px">${d.n}</h1><p>${d.s}</p>
+    <div><span class="pill">Asa ${top}w${wing}</span><span class="pill">Centro ${d.c}</span>${paid?`<span class="pill">Tritipo ${tri.join("-")}</span>`:""}</div>
+    ${gap<5?`<p style="font-size:15px;margin-top:14px">Seu tipo ${top} ficou muito próximo do tipo ${rank[1]} (${T[rank[1]].n}). Vale ler os dois e ver qual motivação soa mais verdadeira.</p>`:""}`;
+  fig($("figRes"),p,top,true);
+  const ranking=`<div class="sec"><h2>Pontuação dos nove tipos</h2><div class="rank">${rank.map(t=>`<div class="rk${t===top?" top":""}"><span><b>${t}</b> · ${T[t].n}</span><div class="bar"><i style="width:${p[t]}%"></i></div><span>${p[t]}%</span></div>`).join("")}</div></div>`;
+  let body;
+  if(!paid){
+    body=ranking+`<div class="lock noprint">
+      <h2>Seu relatório completo do tipo ${top}</h2>
+      <p>Uma leitura aprofundada do tipo ${top}w${wing}, escrita para você${nome?", "+esc(nome):""}:</p>
+      <ul><li>Motivação, medo e desejo básico</li><li>Como você pensa e sente</li><li>Relacionamentos</li><li>Como se comunicar com você</li><li>Trabalho e carreiras afins</li><li>Estilo de liderança</li><li>Crescimento (tipo ${growth}) e estresse (tipo ${stress})</li><li>Asa, tritipo e centros de inteligência</li><li>Plano de desenvolvimento</li><li>Certificado com seu nome</li></ul>
+      <div class="row"><a class="btn" id="buy" href="${CFG.checkout?esc(CFG.checkout):"#obrigado"}" ${CFG.checkout?'target="_blank" rel="noopener"':""}>Liberar relatório por ${CFG.preco}</a><span class="meta">Pix, cartão ou boleto</span></div>
+      ${CFG.checkout?"":`<p class="meta">Modo de teste: o link da Kiwify ainda não foi configurado, então o botão libera o relatório direto.</p>`}
+      <div class="blur" aria-hidden="true"><h3>Como você pensa e sente</h3><p>${r.I}</p><h3>Relacionamentos</h3><p>${r.R}</p></div>
+    </div>`;
+  }else{
+    body=`<div class="row noprint" style="margin-top:0"><button class="btn" id="pdf">Salvar em PDF</button><button class="ghost" id="copy">Copiar resumo</button><span class="toast" id="toast"></span></div>
+    <div class="sec"><h2>Essência do tipo ${top}</h2><div class="grid">${card("Motivação central",d.mot)}${card("Medo básico",d.fear)}${card("Desejo básico",d.des)}${card("Paixão",d.vice)}</div></div>
+    <div class="sec"><h2>Como você pensa e sente</h2><p style="font-size:17px;max-width:70ch">${r.I}</p><div class="grid">${card("Pontos fortes",`<ul>${li(d.str)}</ul>`)}${card("Desafios",`<ul>${li(d.ch)}</ul>`)}</div></div>
+    <div class="sec"><h2>Relacionamentos e comunicação</h2><div class="grid">${card("Nos relacionamentos",r.R)}${card("Como se comunicar com você",`<ul>${li(r.C)}</ul>`)}</div></div>
+    <div class="sec"><h2>Trabalho e liderança</h2><div class="grid">${card("No trabalho",r.W)}${card("Como líder",r.L)}${card("Áreas em que costuma se destacar",r.K)}</div></div>
+    <div class="sec"><h2>Dinâmica do seu tipo</h2><div class="grid">
+      ${card(`Asa ${wing}: ${T[wing].n}`,`Como ${top}w${wing}, você soma ao seu tipo traços do ${T[wing].n}: ${T[wing].str[0].toLowerCase()} e ${T[wing].str[1].toLowerCase()}. ${WING[wing]}`)}
+      ${card(`Crescimento → ${growth} (${T[growth].n})`,`Quando está seguro e em desenvolvimento, você incorpora o melhor do tipo ${growth}: ${T[growth].str.join(", ").toLowerCase()}.`)}
+      ${card(`Estresse → ${stress} (${T[stress].n})`,`Sob pressão, você tende a assumir o lado difícil do tipo ${stress}: ${T[stress].ch.join(", ").toLowerCase()}. Perceber esse movimento é o primeiro passo para sair dele.`)}
+    </div></div>
+    <div class="sec"><h2>Tritipo e centros de inteligência</h2><p>Seu tritipo é <b>${tri.join("-")}</b>: o tipo mais forte de cada centro, em ordem de intensidade. Ele mostra como você usa o instinto, a emoção e a mente.</p>
+      <div class="rank">${cs.map(([k,v,t])=>`<div class="rk"><span><b>${k}</b> · tipo ${t}</span><div class="bar"><i style="width:${v}%"></i></div><span>${v}%</span></div>`).join("")}</div>
+      <p class="meta">Instinto (8, 9, 1): ação, autonomia e raiva. Emocional (2, 3, 4): imagem, vínculo e vergonha. Mental (5, 6, 7): análise, segurança e medo.</p></div>
+    ${ranking}
+    <div class="sec"><h2>Plano de desenvolvimento</h2><p>${d.tip}</p><div class="grid">${r.P.map((x,k)=>`<div class="card"><h3>Prática ${k+1}</h3><p>${x}</p></div>`).join("")}</div></div>
+    <div class="cert"><p class="meta" style="margin:0">Certificado de perfil</p><div class="nm">${nome?esc(nome):"Participante"}</div><p>concluiu o teste ${esc(CFG.marca)} e tem como tipo principal</p><div class="big" style="font-size:64px">${top}w${wing}</div><h3>${d.n} · Tritipo ${tri.join("-")}</h3><p class="meta">${new Date().toLocaleDateString("pt-BR")}</p></div>`;
+  }
+  body+=`<div class="row noprint" style="margin-top:40px"><button class="ghost" id="redo">Refazer teste</button></div>`;
+  $("resBody").innerHTML=body;
+  if(paid){
+    $("pdf").onclick=()=>{try{window.print()}catch(e){}setTimeout(()=>{$("toast").textContent="Se a janela de impressão não abriu, use o menu do navegador: Imprimir → Salvar como PDF."},600)};
+    const txt=`${CFG.marca} — ${nome||""}\nTipo ${top} (${d.n}), asa ${top}w${wing}, tritipo ${tri.join("-")}.\n`+rank.map(t=>`${t} ${T[t].n}: ${p[t]}%`).join("\n");
+    $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(txt);$("toast").textContent="Copiado."}catch(e){$("toast").textContent="Não foi possível copiar."}};
+  }
+  $("redo").onclick=()=>{location.hash="teste";restart()};
+  show("result")}
+
+function route(){
+  const h=location.hash.slice(1);
+  if(h==="obrigado"){paid=true;save();try{history.replaceState(null,"",location.pathname+"#resultado")}catch(e){}results();return}
+  if(h==="resultado"&&A.every(Boolean)){results();return}
+  if(h==="teste"){show("quiz");render();return}
+  landing()}
+window.addEventListener("hashchange",route);
+$("homeLink").onclick=e=>{e.preventDefault();location.hash="inicio";landing()};
+route();
+}
+</script>
+</body>
+</html>
